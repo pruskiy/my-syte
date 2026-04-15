@@ -1,0 +1,181 @@
+﻿/* Сброс */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Фон страницы */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1d2671, #c33764);
+    min-height: 100vh;
+    color: #fff;
+}
+
+/* Шапка (glass) */
+#header {
+    margin: 20px;
+    padding: 20px;
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,0.2);
+    text-align: center;
+
+    animation: fadeDown 1s ease;
+}
+
+/* Навигация */
+#nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+#nav li {
+    margin: 0 15px;
+}
+
+#nav a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    position: relative;
+}
+
+/* underline анимация */
+#nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background: #fff;
+    transition: 0.3s;
+}
+
+#nav a:hover::after {
+    width: 100%;
+}
+
+/* Контейнер */
+.wrapper {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Glass блоки */
+#sidebar1, #sidebar2, #article {
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 20px;
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Размеры */
+#sidebar1, #sidebar2 {
+    width: 20%;
+}
+
+#article {
+    width: 55%;
+}
+
+/* Hover эффект (подъем) */
+#sidebar1:hover,
+#sidebar2:hover,
+#article:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Заголовки */
+h1 {
+    font-size: 28px;
+}
+
+h2 {
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+/* Подвал */
+#footer {
+    margin: 20px;
+    padding: 15px;
+    border-radius: 20px;
+    text-align: center;
+
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    animation: fadeUp 1s ease;
+}
+
+/* Анимации */
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Плавное появление блоков */
+#sidebar1 {
+    animation: fadeUp 0.8s ease;
+}
+#article {
+    animation: fadeUp 1s ease;
+}
+#sidebar2 {
+    animation: fadeUp 1.2s ease;
+}
+
+/* Адаптив */
+@media (max-width: 900px) {
+    .wrapper {
+        flex-direction: column;
+    }
+
+    #sidebar1, #sidebar2, #article {
+        width: 100%;
+    }
+
+    #nav ul {
+        flex-direction: column;
+    }
+
+    #nav li {
+        margin: 10px 0;
+    }
+}
